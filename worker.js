@@ -71,9 +71,9 @@ const AREAS = {
     ],
     zones: [
       ['恆春古城（市區）', '在地小吃最集中，綠豆蒜、鴨肉冬粉、餃子都在這一帶，古早味手搖和老屋咖啡也多在市區；精油芳療工作室多在恆春。住宿房價相對親民、好停車。',
-        [['kenting-food', '墾丁美食'], ['kenting-drinks', '墾丁飲料店'], ['kenting-massage', '墾丁按摩']]],
+        [['kenting-food', '墾丁美食'], ['kenting-drinks', '墾丁飲料店'], ['kenting-bar', '墾丁酒吧'], ['kenting-bistro', '墾丁餐酒館'], ['kenting-massage', '墾丁按摩']]],
       ['墾丁大街（小灣一帶）', '晚上最熱鬧的夜市街，晚餐、逛街、腳底按摩走路就到，凱撒、夏都、福華幾間飯店都在附近。旺季比較吵，停車最難找。',
-        [['kenting-hotel', '墾丁飯店'], ['kenting-massage', '墾丁按摩']]],
+        [['kenting-hotel', '墾丁飯店'], ['kenting-bar', '墾丁酒吧'], ['kenting-bistro', '墾丁餐酒館'], ['kenting-massage', '墾丁按摩']]],
       ['南灣', '沙灘與水上活動集中，比大街安靜。海景民宿、南灣渡假飯店都在這一帶，卡丁車場多在恆春往墾丁、南灣的路上。',
         [['kenting-bnb', '墾丁民宿'], ['kenting-gocar', '墾丁卡丁車']]],
       ['船帆石', '台 26 線海邊的珊瑚礁岩地標，往鵝鑾鼻、東海岸最順路，附近有海景民宿和福容。',
@@ -88,6 +88,7 @@ const AREAS = {
     groups: [
       { title: '行程：第一次去先看這篇', note: '西岸、南岬、東海岸怎麼排才不繞路，含住宿分區、交通停車和季節提醒。', slugs: ['kenting-itinerary'] },
       { title: '吃：海產、美食、飲料', note: '海產集中在後壁湖，在地小吃和古早味飲料在恆春市區，墾丁大街適合晚上逛。', slugs: ['kenting-seafood', 'kenting-food', 'kenting-drinks'] },
+      { title: '晚上：酒吧、餐酒館', note: '墾丁大街一帶走路就能串好幾家酒吧；恆春市區的酒吧散在中山路、恆南路和恆西路，多半開到午夜以後。餐酒館有中午就開、看得到海的，也有開到深夜的。', slugs: ['kenting-bar', 'kenting-bistro'] },
       { title: '住：民宿、飯店、露營', note: '想走路到大街住小灣一帶，要安靜或海景看南灣、船帆石、埔頂；國家公園內限制露營，營地只有少數幾處。', slugs: ['kenting-bnb', 'kenting-hotel', 'kenting-camping'] },
       { title: '玩：浮潛、卡丁車、按摩', note: '浮潛新手去後壁湖、想避開人潮去萬里桐；卡丁車場多在恆春往墾丁、南灣的路上；玩到晚上，大街也有開到很晚的按摩店。', slugs: ['kenting-snorkeling', 'kenting-gocar', 'kenting-massage'] },
     ],
