@@ -14,3 +14,5 @@ sync_keywords.mjs
 admin.html
 # 內部 SQL 腳本，不公開
 sql
+# 文章草稿（貼進後台前的工作檔），不公開
+drafts
