@@ -3,9 +3,24 @@
 // 策略：精準主題優先（該城 ≥2 篇即生，吃「台南防水」等精準詞），粗分類當後備（≥3 篇、排除已被精準涵蓋者）。每篇歸一個。
 // 冪等：可重複跑。發一批新文後 `node sync_keywords.mjs`（--dry 先看）。會刪掉變空的舊分類 keyword。
 import { execFileSync } from 'node:child_process';
+import { readFileSync } from 'node:fs';
+import { homedir } from 'node:os';
 
 const SUPA = 'https://zsebcpfblecwumbaxeaz.supabase.co';
-const KEY = 'sb_publishable_L2DOfeM0cAJqwlVCr1LwtA_jE9MBNDn';
+// 2026-12-30 起寫入要用 secret key（公開金鑰只剩讀取權限）；放在 ~/.config/journeylift/supabase.env：SB_SECRET_KEY=...
+const KEY = (() => {
+  if (process.env.JL_SB_SECRET_KEY) return process.env.JL_SB_SECRET_KEY.trim();
+  const p = `${homedir()}/.config/journeylift/supabase.env`;
+  let txt = '';
+  try { txt = readFileSync(p, 'utf8'); } catch { /* 沒檔案就往下報錯 */ }
+  const m = txt.match(/^\s*SB_SECRET_KEY\s*=\s*(\S+)\s*$/m);
+  if (!m) {
+    // 過渡期：資料庫權限還沒收緊前，公開金鑰仍可寫；收緊後這裡會寫入失敗（401/403）
+    console.error(`⚠️ 找不到漫途 secret key（${p} 要有一行 SB_SECRET_KEY=...），暫用公開金鑰`);
+    return 'sb_publishable_L2DOfeM0cAJqwlVCr1LwtA_jE9MBNDn';
+  }
+  return m[1];
+})();
 const TP = 2;   // 精準主題門檻（該城 ≥2 篇）
 const TC = 3;   // 粗分類後備門檻（該城 ≥3 篇）
 const DRY = process.argv.includes('--dry');

@@ -525,12 +525,13 @@ tr:hover td{background:var(--surface2)}
 
 <script>
 // ── SUPABASE ───────────────────────────────────────────────────────────────
-const SUPA_URL = 'https://zsebcpfblecwumbaxeaz.supabase.co';
+// 2026-12-30：資料庫與圖床請求改走 worker 代理（/admin/sb），由 worker 驗登入後換上 secret key
+const SUPA_URL = location.origin + '/admin/sb';
+const PUB_IMG_BASE = 'https://zsebcpfblecwumbaxeaz.supabase.co/storage/v1/object/public/article-images/';
 const SUPA_KEY = 'sb_publishable_L2DOfeM0cAJqwlVCr1LwtA_jE9MBNDn';
 const sb = supabase.createClient(SUPA_URL, SUPA_KEY);
 
 // ── CONFIG ─────────────────────────────────────────────────────────────────
-const ADMIN_PW = '@2Irirdlai';
 const EMOJIS = ['✍️','🌸','🏔️','🌅','🏮','⛩️','🚢','🌊','🏝️','🎋','🌺','🖼️','✈️','🚂','🌄','🎑','🌙','📸','🍵','🍜','🏯','🎭'];
 
 let allArts = [];
@@ -543,21 +544,12 @@ let filterStatus = 'all';
 let cities = [], cats = [];
 
 // ── AUTH ───────────────────────────────────────────────────────────────────
-function doLogin(){
-  const v = document.getElementById('pw-input').value;
-  if(v === ADMIN_PW){
-    sessionStorage.setItem('mantu_auth','1');
-    document.getElementById('login-screen').style.display='none';
-    document.getElementById('app').style.display='block';
-    init();
-  } else {
-    document.getElementById('login-err').textContent='密碼錯誤，請再試一次';
-    document.getElementById('pw-input').value='';
-  }
-}
+// 登入改由 worker 在伺服器端處理（/admin/login），能看到這頁就代表已登入
+sessionStorage.setItem('mantu_auth','1');
+function doLogin(){ location.href='/admin'; }
 function doLogout(){
   sessionStorage.removeItem('mantu_auth');
-  location.reload();
+  location.href='/admin/logout';
 }
 if(sessionStorage.getItem('mantu_auth')==='1'){
   document.getElementById('login-screen').style.display='none';
@@ -791,7 +783,7 @@ async function handleImgUpload(e){
     const fname = `${Date.now()}-${Math.random().toString(36).slice(2)}.${ext}`;
     const {data,error} = await sb.storage.from('article-images').upload(fname,file,{contentType:file.type});
     if(error){ toast('上傳失敗：'+error.message,'err'); continue; }
-    const {data:{publicUrl}} = sb.storage.from('article-images').getPublicUrl(fname);
+    const publicUrl = PUB_IMG_BASE + fname;
     artImages.push({url:publicUrl,name:fname});
   }
   renderImgPreviews();
@@ -955,7 +947,7 @@ async function handleAiCover(e){
     const fname='cover-'+Date.now()+'-'+Math.random().toString(36).slice(2)+'.'+ext;
     const{data,error}=await sb.storage.from('article-images').upload(fname,file,{contentType:file.type,upsert:false});
     if(error)throw error;
-    const{data:{publicUrl}}=sb.storage.from('article-images').getPublicUrl(fname);
+    const publicUrl=PUB_IMG_BASE+fname;
     window.aiCoverUrl=publicUrl;
     area.innerHTML='✅ 封面已上傳';
     area.style.color='#4caf50';
@@ -1188,7 +1180,7 @@ window.addEventListener('load',()=>{
 
 <script>
 (function(){
-var SB="https://zsebcpfblecwumbaxeaz.supabase.co";
+var SB=location.origin+"/admin/sb";
 var SK="sb_publishable_L2DOfeM0cAJqwlVCr1LwtA_jE9MBNDn";
 function sbH(){return {apikey:SK,Authorization:"Bearer "+SK,"Content-Type":"application/json",Prefer:"return=minimal"};}
 
@@ -1331,7 +1323,7 @@ window.addEventListener('load',function(){
 
 <script>
 (function(){
-var SB="https://zsebcpfblecwumbaxeaz.supabase.co";
+var SB=location.origin+"/admin/sb";
 var SK="sb_publishable_L2DOfeM0cAJqwlVCr1LwtA_jE9MBNDn";
 function gh(){return{apikey:SK,Authorization:"Bearer "+SK};}
 function ghj(){return{apikey:SK,Authorization:"Bearer "+SK,"Content-Type":"application/json",Prefer:"return=minimal"};}

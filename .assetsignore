@@ -10,3 +10,7 @@ wrangler.jsonc
 sitemap.xml
 # 內部維運腳本，不公開
 sync_keywords.mjs
+# 舊版後台（含寫死密碼），2026-12-30 停用不再上傳
+admin.html
+# 內部 SQL 腳本，不公開
+sql

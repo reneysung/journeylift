@@ -746,10 +746,191 @@ function injectHome(template, articles, regions, keywords) {
   return html;
 }
 
+
+// ── 後台：伺服器端登入＋Supabase 代理（2026-12-30 資安修補）────────────────
+// 以前後台密碼寫在 admin 頁面原始碼、寫入用公開金鑰；現在改成：
+//   1. /admin* 一律先經過 worker（wrangler.jsonc run_worker_first）
+//   2. 密碼只存在 wrangler secret ADMIN_PASSWORD；登入成功發 HttpOnly 簽章 cookie
+//   3. 後台的資料庫／圖床請求打 /admin/sb/*，worker 驗 cookie 後換上 secret key（SB_SECRET_KEY）轉給 Supabase
+//      secret key 只在 worker 裡，不會出現在瀏覽器
+const ADMIN_COOKIE = 'jl_admin';
+const ADMIN_TTL = 12 * 3600; // 登入 12 小時
+const ADMIN_PAGES = new Set(['/admin', '/admin-v2', '/admin-v2.html']);
+
+function adminHeaders(extra = {}) {
+  const h = withSec(extra);
+  h.set('Cache-Control', 'no-store');
+  h.set('X-Robots-Tag', 'noindex, nofollow');
+  return h;
+}
+
+async function hmacHex(keyStr, msg) {
+  const enc = new TextEncoder();
+  const key = await crypto.subtle.importKey('raw', enc.encode(keyStr), { name: 'HMAC', hash: 'SHA-256' }, false, ['sign']);
+  const sig = await crypto.subtle.sign('HMAC', key, enc.encode(msg));
+  return [...new Uint8Array(sig)].map((b) => b.toString(16).padStart(2, '0')).join('');
+}
+
+function safeEqual(a, b) {
+  if (typeof a !== 'string' || typeof b !== 'string' || a.length !== b.length) return false;
+  let r = 0;
+  for (let i = 0; i < a.length; i++) r |= a.charCodeAt(i) ^ b.charCodeAt(i);
+  return r === 0;
+}
+
+// 換密碼或換 secret key，舊的登入 cookie 自動失效
+function adminSessionKey(env) {
+  return `jl-admin-v1|${env.ADMIN_PASSWORD}|${env.SB_SECRET_KEY}`;
+}
+
+function readCookie(request, name) {
+  const raw = request.headers.get('Cookie') || '';
+  for (const part of raw.split(';')) {
+    const i = part.indexOf('=');
+    if (i > 0 && part.slice(0, i).trim() === name) return part.slice(i + 1).trim();
+  }
+  return '';
+}
+
+async function isAdminAuthed(request, env) {
+  const v = readCookie(request, ADMIN_COOKIE);
+  const [exp, sig] = v.split('.');
+  if (!exp || !sig || !/^\d+$/.test(exp) || Number(exp) < Date.now() / 1000) return false;
+  return safeEqual(sig, await hmacHex(adminSessionKey(env), exp));
+}
+
+function adminLoginPage(msg = '') {
+  const err = msg ? `<p class="err">${escapeHtml(msg)}</p>` : '';
+  return `<!DOCTYPE html><html lang="zh-Hant-TW"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow">
+<title>漫途後台登入</title>
+<style>
+body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;background:#faf8f5;font-family:'Noto Sans TC','PingFang TC','Microsoft JhengHei',sans-serif;color:#2a2420}
+form{background:#fff;border:1px solid #e6ddd2;border-radius:12px;padding:32px 28px;width:min(340px,88vw);box-shadow:0 6px 24px rgba(0,0,0,.05)}
+h1{margin:0 0 6px;font-size:22px;color:#8b6a4f;text-align:center}
+p.sub{margin:0 0 22px;font-size:13px;color:#8a7a6a;text-align:center}
+input{box-sizing:border-box;width:100%;padding:12px 14px;border:1px solid #d8c8b2;border-radius:8px;font-size:16px;margin-bottom:12px}
+button{width:100%;padding:12px;border:0;border-radius:8px;background:#8b6a4f;color:#fff;font-size:15px;font-weight:700;cursor:pointer}
+p.err{color:#b3261e;font-size:13px;text-align:center;margin:0 0 10px}
+</style></head><body>
+<form method="POST" action="/admin/login">
+<h1>漫途</h1><p class="sub">後台管理系統</p>${err}
+<input type="password" name="pw" placeholder="輸入密碼" autocomplete="current-password" autofocus required>
+<button type="submit">進入後台</button>
+</form></body></html>`;
+}
+
+async function handleAdmin(request, env, url, path) {
+  const htmlRes = (body, status = 200, extra = {}) =>
+    new Response(body, { status, headers: adminHeaders({ 'Content-Type': 'text/html; charset=utf-8', ...extra }) });
+
+  if (!env.ADMIN_PASSWORD || !env.SB_SECRET_KEY) {
+    return new Response('後台尚未設定完成（缺 ADMIN_PASSWORD 或 SB_SECRET_KEY）', {
+      status: 503, headers: adminHeaders({ 'Content-Type': 'text/plain; charset=utf-8' }),
+    });
+  }
+
+  // 登入
+  if (path === '/admin/login') {
+    if (request.method !== 'POST') return new Response(null, { status: 303, headers: adminHeaders({ Location: '/admin' }) });
+    const origin = request.headers.get('Origin');
+    if (origin && origin !== url.origin) return htmlRes(adminLoginPage('請從後台登入頁登入'), 403);
+    let pw = '';
+    try { pw = String((await request.formData()).get('pw') || ''); } catch (e) { pw = ''; }
+    // 兩邊都先 HMAC 再比，避免從回應時間推出密碼長度
+    const ok = safeEqual(await hmacHex('jl-admin-cmp', pw), await hmacHex('jl-admin-cmp', env.ADMIN_PASSWORD));
+    if (!ok) {
+      await new Promise((r) => setTimeout(r, 1000));
+      return htmlRes(adminLoginPage('密碼錯誤，請再試一次'), 401);
+    }
+    const exp = String(Math.floor(Date.now() / 1000) + ADMIN_TTL);
+    const sig = await hmacHex(adminSessionKey(env), exp);
+    return new Response(null, {
+      status: 303,
+      headers: adminHeaders({
+        Location: '/admin',
+        'Set-Cookie': `${ADMIN_COOKIE}=${exp}.${sig}; Path=/admin; Max-Age=${ADMIN_TTL}; HttpOnly; Secure; SameSite=Strict`,
+      }),
+    });
+  }
+
+  // 登出
+  if (path === '/admin/logout') {
+    return new Response(null, {
+      status: 303,
+      headers: adminHeaders({
+        Location: '/admin',
+        'Set-Cookie': `${ADMIN_COOKIE}=; Path=/admin; Max-Age=0; HttpOnly; Secure; SameSite=Strict`,
+      }),
+    });
+  }
+
+  const authed = await isAdminAuthed(request, env);
+
+  // Supabase 代理：只放行 REST 與 Storage
+  if (path.startsWith('/admin/sb/')) {
+    if (!authed) {
+      return new Response(JSON.stringify({ message: '未登入或登入已過期，請重新整理後台頁面' }), {
+        status: 401, headers: adminHeaders({ 'Content-Type': 'application/json; charset=utf-8' }),
+      });
+    }
+    const m = request.method.toUpperCase();
+    if (m !== 'GET' && m !== 'HEAD') {
+      const origin = request.headers.get('Origin');
+      if (origin && origin !== url.origin) return new Response('Forbidden', { status: 403, headers: adminHeaders() });
+    }
+    const sub = path.slice('/admin/sb'.length);
+    if (!sub.startsWith('/rest/v1/') && !sub.startsWith('/storage/v1/')) {
+      return new Response('Not found', { status: 404, headers: adminHeaders() });
+    }
+    const h = new Headers();
+    for (const k of ['content-type', 'prefer', 'range', 'range-unit', 'accept', 'accept-profile',
+      'content-profile', 'x-upsert', 'cache-control', 'x-client-info']) {
+      const v = request.headers.get(k);
+      if (v) h.set(k, v);
+    }
+    h.set('apikey', env.SB_SECRET_KEY);
+    h.set('Authorization', `Bearer ${env.SB_SECRET_KEY}`);
+    const init = { method: m, headers: h };
+    if (m !== 'GET' && m !== 'HEAD') init.body = await request.arrayBuffer();
+    const r = await fetch(SB_URL + sub + url.search, init);
+    const out = adminHeaders();
+    for (const k of ['content-type', 'content-range', 'preference-applied']) {
+      const v = r.headers.get(k);
+      if (v) out.set(k, v);
+    }
+    return new Response(r.body, { status: r.status, headers: out });
+  }
+
+  if (!authed) return htmlRes(adminLoginPage(), 200);
+
+  if (ADMIN_PAGES.has(path)) {
+    const r = await env.ASSETS.fetch(new Request(new URL('/admin-v2', url.origin).toString(), { method: 'GET' }));
+    const buf = await r.arrayBuffer();
+    return new Response(buf, { status: r.status, headers: adminHeaders({ 'Content-Type': 'text/html; charset=utf-8' }) });
+  }
+  // 舊版 admin.html 已停用
+  if (path === '/admin.html') return new Response(null, { status: 303, headers: adminHeaders({ Location: '/admin' }) });
+  return new Response('Not found', { status: 404, headers: adminHeaders() });
+}
+
 export default {
   async fetch(request, env) {
     const url = new URL(request.url);
     const path = url.pathname;
+
+    // 後台路徑獨立處理，出錯也不會掉回下面的 catch 直接吐靜態檔
+    if (path === '/admin' || path.startsWith('/admin/') || path === '/admin.html' ||
+        path === '/admin-v2' || path === '/admin-v2.html' || path.startsWith('/admin-v2/')) {
+      try {
+        const p = (path.length > 1 && path.endsWith('/') && !path.startsWith('/admin/sb/')) ? path.replace(/\/+$/, '') : path;
+        return await handleAdmin(request, env, url, p === '/admin-v2/' ? '/admin-v2' : p);
+      } catch (e) {
+        return new Response('後台暫時無法使用，請稍後再試', {
+          status: 500, headers: adminHeaders({ 'Content-Type': 'text/plain; charset=utf-8' }),
+        });
+      }
+    }
 
     try {
       // 強制 https：避免 http:// 與 https:// 同時可達被 Google 視為重複網頁（本機 dev 例外）
@@ -978,10 +1159,6 @@ export default {
           } catch (e) { /* 失敗就 fallthrough 到 client-side shell */ }
         }
         return passAsset(env, new Request(new URL('/city', url.origin).toString(), { method: 'GET' }));
-      }
-
-      if (path === '/admin' || path === '/admin/') {
-        return passAsset(env, new Request(new URL('/admin-v2', url.origin).toString(), { method: 'GET' }));
       }
 
       return passAsset(env, request);
