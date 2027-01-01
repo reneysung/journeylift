@@ -718,11 +718,12 @@ async function saveArt(){
     content: getEditorContent(),
     keywords: artKws,
     emoji: selectedEmoji,
-    cover_image: artCoverUrl || null,
     video_url: document.getElementById('f-video').value.trim()||null,
     status: document.getElementById('f-status').value,
     published_at: pubAt ? new Date(pubAt).toISOString() : null
   };
+  // 有換封面才送 cover_image；編輯舊文章沒換封面時不送，才不會把原本的封面清空
+  if(artCoverUrl) data.cover_image = artCoverUrl;
 
   let error;
   if(editingId){
