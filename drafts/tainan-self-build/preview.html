@@ -1,0 +1,497 @@
+<!DOCTYPE html>
+<html lang="zh-TW"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>[預覽] 台南自地自建懶人包｜8 家建築師、設計與營造團隊推薦（2026）</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Noto+Sans+TC:wght@300;400;500;700&family=Noto+Serif+TC:wght@600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#faf8f5;--surface:#fff;--border:#e8e0d0;
+  --text:#2a2420;--text2:#6b5a4e;--text3:#a89880;
+  --accent:#c4956a;--accent2:#8b6a4f;
+  --font-serif:'Cormorant Garamond',serif;--font-sans:'Noto Sans TC',sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--text);font-family:var(--font-sans);font-size:15px;line-height:1.8}
+a{color:var(--accent);text-decoration:none}
+
+header{background:var(--surface);border-bottom:1px solid var(--border);padding:0 2rem;height:60px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:100}
+.logo{font-family:var(--font-serif);font-size:1.5rem;color:var(--accent2)}
+.logo span{font-style:italic}
+nav{display:flex;gap:2rem}
+nav a{font-size:0.78rem;letter-spacing:0.1em;color:var(--text2);transition:color 0.2s}
+nav a:hover{color:var(--accent)}
+
+.article-wrap{max-width:720px;margin:0 auto;padding:3rem 2rem 6rem}
+/* v2 版型文章（內容帶 .mantu-v2）才加寬；舊文章不受影響 */
+.article-wrap:has(.mantu-v2){max-width:1080px}
+
+.art-header{margin-bottom:2.5rem;padding-bottom:2rem;border-bottom:1px solid var(--border)}
+.art-emoji{font-size:4rem;line-height:1;margin-bottom:1rem}
+.art-meta{font-size:0.72rem;letter-spacing:0.12em;color:var(--text3);margin-bottom:1rem}
+.art-meta span{margin-right:1rem}
+.art-title{font-family:var(--font-serif);font-size:2.5rem;color:var(--text);line-height:1.3;margin-bottom:1rem}
+.art-excerpt{font-size:0.95rem;color:var(--text2);line-height:1.8;font-style:italic}
+.art-keywords{display:flex;flex-wrap:wrap;gap:0.4rem;margin-top:1rem}
+.kw-tag{background:none;border:1px solid var(--border);padding:0.2rem 0.6rem;font-size:0.68rem;color:var(--text3)}
+
+.art-content{color:var(--text);line-height:2}
+.art-content h2{font-family:var(--font-serif);font-size:1.6rem;color:var(--accent2);margin:2rem 0 0.8rem;padding-bottom:0.4rem;border-bottom:1px solid var(--border)}
+.art-content h3{font-family:var(--font-serif);font-size:1.2rem;color:var(--text2);margin:1.5rem 0 0.5rem}
+.art-content p{margin-bottom:1.2rem}
+.art-content img{max-width:100%;margin:1.5rem 0;display:block}
+/* v2 內容自帶 max-width 時解除，讓它填滿加寬版面（只作用於 v2） */
+.art-content>article.mantu-v2{max-width:100%!important}
+.art-content blockquote{border-left:3px solid var(--accent);padding-left:1.2rem;color:var(--text2);margin:1.5rem 0;font-style:italic}
+.art-content ul,.art-content ol{padding-left:1.5rem;margin-bottom:1rem}
+.art-content li{margin-bottom:0.4rem}
+.art-content a{color:var(--accent)}
+
+/* ══════════ v2 版型（.mantu-v2）══════════
+   舊文章的 .mantu-lanrenbao 完全不受以下規則影響 */
+.article-wrap:has(.mantu-v2) .art-title{font-size:2.9rem;max-width:16em}
+.article-wrap:has(.mantu-v2) .art-excerpt{max-width:38em;line-height:2}
+.article-wrap:has(.mantu-v2) .art-header{border-bottom:0;padding-bottom:0;margin-bottom:1.5rem}
+/* 中文襯線：站台 --font-serif 是 Cormorant（純拉丁），中文會掉到系統宋體（Win/Android 會壞或糊）。
+   v2 大量用襯線做店名與大標，所以在 v2 範圍內把 Noto Serif TC 接在後面，並關掉假粗體合成。
+   只作用於 v2，舊文章的字體外觀完全不變。 */
+.article-wrap:has(.mantu-v2){--font-serif:'Cormorant Garamond','Noto Serif TC',serif}
+.mantu-v2{font-synthesis:none}
+/* soft／dash 由 accent 推導，換配色只需改 --v2-accent 一個值（前一行為舊瀏覽器 fallback） */
+.mantu-v2{--v2-accent:var(--accent);--v2-line:var(--border);
+  --v2-t2:var(--text2);--v2-t3:var(--text3);line-height:1.9;
+  --v2-soft:var(--surface);--v2-dash:var(--border);
+  --v2-soft:color-mix(in srgb,var(--v2-accent) 7%,transparent);
+  --v2-dash:color-mix(in srgb,var(--v2-accent) 26%,transparent)}
+/* 區段標頭 */
+/* 站台導覽列用了裸 header{} 選擇器（第 39 行），內容區若出現 <header> 會被套用 → 這裡解除 */
+.mantu-v2 header{background:none;border:0;padding:0;height:auto;position:static;z-index:auto;
+  display:block;justify-content:flex-start}
+/* 純文字段落（開場／知識段／FAQ／結語）維持易讀寬度，不跟著容器變 1080 */
+.mantu-v2 .col{max-width:660px}
+.mantu-v2 .col h2{font-family:var(--font-serif);font-size:1.6rem;color:var(--text);
+  margin:2.6rem 0 .9rem;padding-bottom:.4rem;border-bottom:1px solid var(--v2-line)}
+.mantu-v2 .col h3{font-family:var(--font-serif);font-size:1.1rem;color:var(--v2-t2);margin:1.6rem 0 .4rem}
+.mantu-v2 .col p{line-height:2.05}
+/* 目錄 */
+.mantu-v2 .toc{background:var(--v2-soft);padding:16px 20px;margin:1.8rem 0 0;max-width:660px}
+.mantu-v2 .toc strong{display:block;font-size:11px;letter-spacing:.2em;color:var(--v2-accent);margin-bottom:8px}
+.mantu-v2 .toc ol{margin:0;padding-left:1.3em;font-size:.9rem}
+.mantu-v2 .toc li{margin-bottom:.25rem}
+.mantu-v2 .sec-head{display:flex;align-items:baseline;gap:14px;margin:0 0 20px}
+.mantu-v2 .sec-head .eyebrow{font-size:11px;letter-spacing:.2em;color:var(--v2-accent);font-weight:700;
+  margin:0;white-space:nowrap;border:0;padding:0}
+.mantu-v2 .sec-head h2{font-family:var(--font-serif);font-size:1.85rem;margin:0;border:0;padding:0;color:var(--text)}
+/* 目錄比較表 */
+.mantu-v2 .ix{width:100%;border-collapse:collapse;font-size:.92rem}
+.mantu-v2 .ix thead th{text-align:left;font-size:11px;letter-spacing:.14em;color:var(--v2-t3);
+  padding:0 14px 10px;border-bottom:1px solid var(--text);font-weight:700}
+.mantu-v2 .ix td{padding:16px 14px;border-bottom:1px solid var(--v2-line);vertical-align:top}
+.mantu-v2 .ix .c-name{font-weight:700;font-size:.98rem}
+.mantu-v2 .ix small{display:block;color:var(--v2-t3);font-size:11px;font-weight:400}
+.mantu-v2 .ix tbody tr:hover{background:var(--v2-soft)}
+.mantu-v2 .ix-note{font-size:.8rem;color:var(--v2-t3);margin-top:14px;line-height:1.8}
+/* 店家區塊 */
+.mantu-v2 .studio{margin:4.5rem 0 0;padding-top:2.1rem;border-top:1px solid var(--v2-line)}
+.mantu-v2 .studio-head{display:flex;gap:18px;align-items:flex-start;margin-bottom:1.6rem}
+.mantu-v2 .numeral{flex:0 0 auto;font-family:var(--font-serif);font-size:13px;font-weight:700;
+  color:var(--v2-accent);border:1px solid var(--v2-dash);border-radius:50%;width:34px;height:34px;
+  display:grid;place-items:center;margin-top:6px}
+.mantu-v2 .studio-name{font-family:var(--font-serif);font-size:2rem;margin:0;line-height:1.35;border:0;padding:0}
+.mantu-v2 .studio-line{font-size:.78rem;color:var(--v2-t3);letter-spacing:.06em;margin:6px 0 0}
+.mantu-v2 .studio-body{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:48px;align-items:start}
+.mantu-v2 .studio-main{max-width:660px;min-width:0}
+/* 圖組：一律不裁切，只限高 */
+.mantu-v2 .studio-gallery{margin:0 0 1.6rem}
+.mantu-v2 .fig{margin:0}
+.mantu-v2 .fig img{max-width:100%;height:auto;display:block;border-radius:2px;margin:0 auto}
+.mantu-v2 .fig figcaption{font-size:.72rem;color:var(--v2-t3);line-height:1.65;margin-top:7px}
+.mantu-v2 .fig--lead{margin-bottom:14px}
+.mantu-v2 .fig--lead img{max-height:560px;width:auto}
+/* auto-fit：只有 2 張時會填滿整列，不會縮成 1/3 留空 */
+.mantu-v2 .fig-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:14px;align-items:start}
+.mantu-v2 .fig-row .fig img{width:100%}
+/* 待補圖框（版型階段用，正式上線前應換成真圖或移除） */
+.mantu-v2 .ph .ph-box{aspect-ratio:var(--r,4/3);border:1.5px dashed var(--v2-dash);background:var(--v2-soft);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;text-align:center;padding:10px}
+.mantu-v2 .ph-id{font-family:var(--font-serif);font-size:.95rem;color:var(--v2-accent)}
+.mantu-v2 .ph-label{font-size:.72rem;color:var(--v2-t2);line-height:1.5}
+.mantu-v2 .ph-ratio{font-size:.62rem;color:var(--v2-t3);letter-spacing:.1em}
+/* 滿版作品帶 */
+.mantu-v2 .band{margin:3.5rem 0 0}
+.mantu-v2 .band-cap{font-size:11px;letter-spacing:.16em;color:var(--v2-t3);margin:0 0 12px}
+.mantu-v2 .band-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+/* 作品帶是節奏用的裝飾帶，統一裁成 3/2 讓整排齊高；
+   主圖組（.studio-gallery）仍絕不裁切。⚠️ 內建文字的圖（before/after）不要放進作品帶。 */
+.mantu-v2 .band .fig img{aspect-ratio:3/2;object-fit:cover;width:100%}
+/* 小標與內文 */
+.mantu-v2 .eyebrow{font-size:11px;letter-spacing:.2em;color:var(--v2-accent);font-weight:700;
+  border-bottom:1px solid var(--v2-line);padding-bottom:7px;margin:1.6rem 0 .9rem}
+.mantu-v2 .prose p{margin:0;line-height:2.05}
+/* 開箱引用 */
+.mantu-v2 .pull{margin:0;padding:0 0 0 22px;border-left:2px solid var(--v2-accent);font-style:normal;color:var(--text)}
+.mantu-v2 .pull p{font-family:var(--font-serif);font-size:1.03rem;line-height:1.95;margin:0 0 12px}
+.mantu-v2 .pull p:before{content:'「'}
+.mantu-v2 .pull p:after{content:'」'}
+.mantu-v2 .pull cite{display:block;font-style:normal;font-size:.75rem;color:var(--v2-t3);margin-top:14px}
+.mantu-v2 .pull cite a{margin-left:8px}
+/* 右側資訊卡 */
+.mantu-v2 .studio-info{position:sticky;top:28px}
+/* 客戶 FB 粉專嵌入：放在右欄資訊卡下方，寬度對齊資訊卡 */
+.mantu-v2 .studio-fb{margin-top:18px;max-width:300px}
+.mantu-v2 .studio-fb .info-title{margin-bottom:10px}
+.mantu-v2 .studio-fb iframe{display:block;border-radius:2px}
+.mantu-v2 .info-card{background:var(--card,#fff);border:1px solid var(--v2-line);padding:22px 20px}
+.mantu-v2 .info-title{font-size:11px;letter-spacing:.2em;color:var(--v2-t3);margin:0 0 16px;border:0;padding:0;font-family:var(--font-sans)}
+.mantu-v2 .ix-rate{display:flex;align-items:baseline;gap:9px;padding-bottom:15px;margin-bottom:15px;border-bottom:1px solid var(--v2-line)}
+.mantu-v2 .ix-rate b{font-family:var(--font-serif);font-size:1.95rem;color:var(--v2-accent);line-height:1}
+.mantu-v2 .ix-rate span{font-size:.72rem;color:var(--v2-t3);line-height:1.6}
+.mantu-v2 .info-list .row{display:flex;gap:10px;padding:9px 0;border-bottom:1px dashed var(--v2-dash);font-size:.82rem}
+.mantu-v2 .info-list .row:last-child{border-bottom:0}
+.mantu-v2 .info-list dt{flex:0 0 46px;color:var(--v2-t3);font-size:.72rem;padding-top:1px}
+.mantu-v2 .info-list dd{margin:0;line-height:1.75}
+.mantu-v2 .info-fit{margin:16px 0 0;padding-top:14px;border-top:1px solid var(--v2-line);font-size:.82rem;line-height:1.7}
+.mantu-v2 .info-fit span{display:block;font-size:.65rem;letter-spacing:.18em;color:var(--v2-t3);font-weight:700;margin-bottom:5px}
+/* 精簡版店家（只有 1 張圖、無引用） */
+.mantu-v2 .studio--brief .studio-body{grid-template-columns:minmax(0,1fr) 300px}
+.mantu-v2 .studio--brief .fig-row,.mantu-v2 .studio--brief .band{display:none}
+@media(max-width:980px){
+  .article-wrap:has(.mantu-v2) .art-title{font-size:2rem}
+  .mantu-v2 .studio-body{grid-template-columns:1fr;gap:1.8rem}
+  .mantu-v2 .studio-info{position:static}
+  .mantu-v2 .studio-name{font-size:1.55rem}
+  .mantu-v2 .fig-row,.mantu-v2 .band-grid{grid-template-columns:1fr}
+  .mantu-v2 .sec-head{display:block}
+  .mantu-v2 .sec-head .eyebrow{display:block;margin-bottom:6px}
+  .mantu-v2 .sec-head h2{font-size:1.5rem}
+  .mantu-v2 .studio--brief .studio-body{grid-template-columns:1fr}
+  .mantu-v2 .ix thead{display:none}
+  .mantu-v2 .ix tbody tr{display:block;border-bottom:1px solid var(--v2-line);padding:12px 0}
+  .mantu-v2 .ix td{display:block;padding:3px 0;border:0}
+}
+
+.video-wrap{margin:2rem 0;aspect-ratio:16/9;background:#000}
+.video-wrap iframe{width:100%;height:100%;border:none}
+
+.art-footer{margin-top:3rem;padding-top:2rem;border-top:1px solid var(--border);display:flex;justify-content:space-between;align-items:center}
+.related-wrap{margin-top:3rem;padding-top:2rem;border-top:1px solid var(--border)}
+.related-title{font-family:var(--font-serif);font-size:1.4rem;color:var(--accent2);margin-bottom:1.2rem}
+.related-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:1rem}
+.related-card{display:flex;flex-direction:column;border:1px solid var(--border);border-radius:8px;overflow:hidden;text-decoration:none;color:inherit;transition:box-shadow .2s,transform .2s;background:var(--card,#fff)}
+.related-card:hover{box-shadow:0 4px 16px rgba(0,0,0,0.08);transform:translateY(-2px)}
+.related-thumb{aspect-ratio:1200/630;background-size:cover;background-position:center;background-color:var(--border)}
+.related-info{padding:.7rem .8rem}
+.related-meta{font-size:.75rem;color:var(--text2);margin-bottom:.3rem}
+.related-name{font-size:.95rem;line-height:1.45;color:var(--text)}
+.back-btn{font-size:0.78rem;color:var(--text2);letter-spacing:0.05em}
+.back-btn:hover{color:var(--accent)}
+.art-date{font-size:0.72rem;color:var(--text3)}
+
+.loading{text-align:center;padding:6rem;color:var(--text3)}
+.not-found{text-align:center;padding:6rem}
+.not-found h2{font-family:var(--font-serif);font-size:2rem;color:var(--text2);margin-bottom:1rem}
+
+footer{background:var(--surface);border-top:1px solid var(--border);padding:2rem;text-align:center;font-size:0.75rem;color:var(--text3)}
+
+/* ── SHOP INFO CARD ─────────────────────────────────────────────────────── */
+.shop-card{background:var(--surface,#1a1714);border:1px solid var(--border,#2a2520);padding:1.8rem;margin:2.5rem 0;font-family:var(--font-sans,'Inter',sans-serif)}
+.shop-card-title{font-size:0.65rem;letter-spacing:0.15em;text-transform:uppercase;color:var(--accent,#c9a96e);margin-bottom:1.2rem;display:flex;align-items:center;gap:0.5rem}
+.shop-card-title::after{content:'';flex:1;height:1px;background:var(--border,#2a2520)}
+.shop-card-name{font-size:1.15rem;font-weight:600;color:var(--text,#e8e0d4);margin-bottom:1rem}
+.shop-card-grid{display:grid;grid-template-columns:1fr 1fr;gap:0.6rem 1.5rem;margin-bottom:1.2rem}
+@media(max-width:600px){.shop-card-grid{grid-template-columns:1fr}}
+.shop-card-row{display:flex;align-items:flex-start;gap:0.5rem;font-size:0.8rem;color:var(--text2,#a09080);line-height:1.5}
+.shop-card-row .sci{width:16px;flex-shrink:0;opacity:0.6;margin-top:2px}
+.shop-card-row a{color:var(--text2,#a09080);text-decoration:none;border-bottom:1px solid transparent;transition:border-color 0.15s}
+.shop-card-row a:hover{border-color:var(--accent,#c9a96e);color:var(--accent,#c9a96e)}
+.shop-social{display:flex;gap:0.6rem;flex-wrap:wrap;margin-top:1rem;padding-top:1rem;border-top:1px solid var(--border,#2a2520)}
+.shop-social a{display:flex;align-items:center;gap:0.4rem;padding:0.4rem 0.9rem;border:1px solid var(--border,#2a2520);font-size:0.72rem;color:var(--text2,#a09080);text-decoration:none;letter-spacing:0.05em;transition:all 0.15s}
+.shop-social a:hover{border-color:var(--accent,#c9a96e);color:var(--accent,#c9a96e)}
+
+.share-bar{display:flex;align-items:center;gap:0.8rem;padding:1.5rem 0;border-top:1px solid var(--border,#2a2520);border-bottom:1px solid var(--border,#2a2520);margin:2rem 0}
+.share-label{font-size:0.65rem;letter-spacing:0.15em;text-transform:uppercase;color:var(--mist,#8a8278);flex-shrink:0}
+.share-btns{display:flex;gap:0.5rem;flex-wrap:wrap}
+.contact-line-btn{background:#06C755;color:#fff!important;border:none}
+.share-btn{.share-btn{display:inline-flex;align-items:center;gap:0.4rem;padding:0.4rem 1rem;border:1px solid var(--border2,rgba(200,169,110,0.2));background:none;font-size:0.72rem;color:var(--text2,#b8b0a0);cursor:pointer;font-family:inherit;letter-spacing:0.05em;transition:all 0.2s;text-decoration:none}
+.share-btn:hover{border-color:var(--accent,#c9a96e);color:var(--accent,#c9a96e)}
+.share-btn.copied{border-color:#4caf50;color:#4caf50}
+
+.footer-copyright {
+  font-size: 0.82rem;
+  color: var(--muted, #8a7f72);
+  margin-bottom: 0.6rem;
+}
+.footer-contact {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.9rem;
+  color: #06C755;
+  text-decoration: none;
+  border: 1.5px solid #06C755;
+  padding: 0.4rem 1.2rem;
+  border-radius: 20px;
+  transition: background 0.2s, color 0.2s;
+}
+.footer-contact:hover { background: #06C755; color: #fff; }
+footer { text-align: center; padding: 2rem 1rem 1.5rem; border-top: 1px solid var(--border, #e8e0d4); margin-top: 2rem; }
+</style>
+</head><body>
+<div class="article-wrap" id="article-wrap">
+  <div class="art-header">
+    <div class="art-meta"><span>台南</span><span>居家裝修</span><span>草稿預覽</span></div>
+    <h1 class="art-title">台南自地自建懶人包｜8 家建築師、設計與營造團隊推薦（2026）</h1>
+    <p class="art-excerpt">台南自地自建找誰做？漫途整理 8 家台南團隊：中西區和光接物與丁尺、東區凸透、安平知冉、北區喬治黑羊、新化禎咖都棲，以及東秝營造、杉研建設，附屋主開箱與聯絡方式；再整理一位屋主從買地到入住的 3 年時程、台南每坪營造費與土建融房貸。</p>
+    <div class="art-keywords"><span class="kw-tag">台南自地自建</span><span class="kw-tag">台南自地自建建築師</span><span class="kw-tag">台南建築師推薦</span><span class="kw-tag">台南自建透天</span><span class="kw-tag">台南自地自建費用</span><span class="kw-tag">自地自建流程</span><span class="kw-tag">台南農舍自建</span></div>
+  </div>
+  <div class="art-content"><article class="mantu-v2" style="--v2-accent:#b0602e">
+
+<section class="col">
+<p>台南的自地自建，很多是從家族土地開始：老三合院旁邊另蓋一棟、農地蓋農舍，或是把市區的老透天拆掉重建。自己蓋的好處是格局、樓層、採光都照自家的生活來排；代價是時間和心力，本篇幾位屋主從找建築師到入住，短的一年半，長的超過四年。<strong>台南自地自建</strong>最難的往往不是蓋，而是一開始就找對建築師、營造和室內設計，把分工和預算談清楚。</p>
+<p>漫途整理 8 家做台南自地自建的團隊，前 6 家都有屋主開箱或媒體專文：中西區的和光接物與丁尺、東區的凸透、安平的知冉、北區的喬治黑羊、新化的禎咖都棲；另列專做民宅營造的東秝營造，以及一站式服務的 SOULFREE 杉研建設。每家附原文連結與聯絡方式，文末再整理一位台南屋主從買地到入住的 3 年時程、台南每坪營造費的公報數字，以及台南自地自建常見問題。</p>
+<p class="ix-note">這篇談「從一塊地蓋到入住」。房子已經有了、要整棟翻修，看 <a href="https://journeylift.com.tw/articles/tainan-old-house">台南老屋翻新推薦</a>；新成屋或大樓想找設計師，看 <a href="https://journeylift.com.tw/articles/tainan-interior-design">台南室內設計推薦</a>；想自己找工班、了解統包怎麼發包，看 <a href="https://journeylift.com.tw/articles/tainan-contractor">台南統包推薦</a>。</p>
+</section>
+
+<section class="index">
+<div class="sec-head"><p class="eyebrow">快速比較</p><h2 id="compare">台南自地自建 8 家快速比較</h2></div>
+<table class="ix">
+<thead><tr><th>團隊</th><th>地區</th><th>強項（數字照原文或官網）</th><th></th></tr></thead>
+<tbody>
+<tr><td class="c-name">和光接物環境建築設計</td><td>中西區</td><td>建築師夫妻檔・三合院立體化的錯層透天<small>屋主開箱：從接觸建築師到完工三年半</small></td><td><a href="https://journeylift.com.tw/articles/tainan-self-build#s01">看介紹</a></td></tr>
+<tr><td class="c-name">凸透空間設計</td><td>東區</td><td>建築外觀、結構、室內一起規劃<small>同一位屋主在安平找他們蓋了兩棟</small></td><td><a href="https://journeylift.com.tw/articles/tainan-self-build#s02">看介紹</a></td></tr>
+<tr><td class="c-name">丁尺建築師事務所</td><td>中西區</td><td>窄巷小基地・三代同堂透天<small>2020 ADA 新銳建築獎</small></td><td><a href="https://journeylift.com.tw/articles/tainan-self-build#s03">看介紹</a></td></tr>
+<tr><td class="c-name">知冉設計 KNRN</td><td>安平</td><td>農舍結合住宅・建築階段就進場<small>60 坪兩層，泥作粗胚實際花 700 萬元</small></td><td><a href="https://journeylift.com.tw/articles/tainan-self-build#s04">看介紹</a></td></tr>
+<tr><td class="c-name">喬治黑羊設計</td><td>北區</td><td>五層透天室內・日式格柵與石紋<small>90 坪，裝修費用 301–400 萬元</small></td><td><a href="https://journeylift.com.tw/articles/tainan-self-build#s05">看介紹</a></td></tr>
+<tr><td class="c-name">禎咖都棲設計</td><td>新化</td><td>建築師主持・自地自建親子宅室內<small>100室內設計評分 4.7（4 則）</small></td><td><a href="https://journeylift.com.tw/articles/tainan-self-build#s06">看介紹</a></td></tr>
+<tr><td class="c-name">東秝營造</td><td>仁德</td><td>民宅自地自建營造<small>官網：做台南民宅自地自建第 20 年</small></td><td><a href="https://journeylift.com.tw/articles/tainan-self-build#s07">看介紹</a></td></tr>
+<tr><td class="c-name">SOULFREE 杉研建設</td><td>台南</td><td>自地自建一站式服務<small>官網有費用與貸款計算機</small></td><td><a href="https://journeylift.com.tw/articles/tainan-self-build#s08">看介紹</a></td></tr>
+</tbody>
+</table>
+<p class="ix-note">※ 前 6 家的案例與數字取自屋主開箱或媒體專文，東秝營造與杉研建設只有官網資料；設計費、營造費與保固以各家報價單與合約為準。建議至少和 2–3 家談過、看過完工的房子再決定。</p>
+<nav class="toc" aria-label="文章目錄"><strong>本篇目錄</strong><ol>
+<li><a href="https://journeylift.com.tw/articles/tainan-self-build#how">台南自地自建怎麼開始？</a></li>
+<li><a href="https://journeylift.com.tw/articles/tainan-self-build#s01">和光接物（三合院立體化）</a></li>
+<li><a href="https://journeylift.com.tw/articles/tainan-self-build#s02">凸透（同一屋主蓋兩棟）</a></li>
+<li><a href="https://journeylift.com.tw/articles/tainan-self-build#s03">丁尺（窄巷三代宅）</a></li>
+<li><a href="https://journeylift.com.tw/articles/tainan-self-build#s04">知冉（農舍結合住宅）</a></li>
+<li><a href="https://journeylift.com.tw/articles/tainan-self-build#know">時程、每坪營造費與貸款</a></li>
+<li><a href="https://journeylift.com.tw/articles/tainan-self-build#faq">台南自地自建常見問題</a></li>
+</ol></nav>
+</section>
+
+<section class="col">
+<h2 id="how">台南自地自建怎麼開始？先想清楚這 4 件事</h2>
+<p><strong>1. 先確認土地能蓋什麼。</strong>土地使用分區決定能不能蓋住宅，建蔽率和容積率決定一樓能蓋多大、總共能蓋幾坪；土地要臨接可以通行的道路才能申請建照，有些地段還要退縮建築線，實際能蓋的範圍比地籍面積小。台南不少是家族土地或農地，農地蓋農舍另有申請資格與面積規定，買地或分割前先請建築師看過。</p>
+<p><strong>2. 決定怎麼分工。</strong>建築師負責設計、申請建照和監造，是法規上一定要有的角色；營造廠負責蓋；室內設計負責收納、動線、燈光和材質。三方可以分開找，每一項都挑自己最滿意的人，但屋主要當協調者；也可以找建築和室內一起做的團隊（像凸透），或是一站式的服務（像杉研建設）。</p>
+<p><strong>3. 室內設計提早進場。</strong>窗戶、樓梯、柱位和管道間，在建築設計階段就定了。知冉在邱家農舍從一開始就和建築師一起討論；喬治黑羊接手的五層透天，吧台和爐台在建築階段已經大致成形。水電管線在結構施工時就要預埋，插座、燈具和冷氣的位置越早定，後面越不用打牆走明管。</p>
+<p><strong>4. 預算留一成，資金時程先排好。</strong>知冉案例的屋主碰上缺工缺料和原物料上漲，蓋到泥作粗胚原本抓 500、600 萬元，實際花了 700 萬元。蓋主體時就會用掉大部分資金，房貸要等拿到使用執照、辦完建物登記才能申請，土建融和房貸怎麼銜接，買地前就先問銀行。</p>
+</section>
+
+<section class="studio" id="s01">
+<div class="studio-head"><span class="numeral">01</span><div><h2 class="studio-name">和光接物環境建築設計</h2><p class="studio-line">台南中西區　·　建築師夫妻檔，三合院立體化的家</p></div></div>
+<div class="studio-body">
+<div class="studio-main">
+<div class="studio-gallery">
+<figure class="fig fig--lead"><img src="https://cp4.100.com.tw/images/works/202305/09/api_2124673_1683616657_voFhoyYJcB.jpg!t1000.jpg" alt="和光接物台南自地自建，臺南鄭宅挑高的客餐廳與上方鋼構夾層走道" loading="lazy"><figcaption>臺南鄭宅二樓的客餐廳，上方是錯層的夾層走道（圖：100室內設計／和光接物）</figcaption></figure>
+<div class="fig-row">
+<figure class="fig"><img src="https://cp4.100.com.tw/images/works/202305/09/api_2124673_1683616633_EwzirzRdI5.jpg!t1000.jpg" alt="和光接物臺南鄭宅一樓紅磚牆圍出的庭院" loading="lazy"><figcaption>一樓庭院用紅磚牆圍起來，像三合院的稻埕（圖：100室內設計／和光接物）</figcaption></figure>
+<figure class="fig"><img src="https://cp4.100.com.tw/images/works/202305/09/api_2124673_1683616613_OLIRKsTvUn.jpg!t1000.jpg" alt="和光接物台南自地自建透天外觀，三層半錯層設計" loading="lazy"><figcaption>三層半的錯層透天外觀（圖：100室內設計／和光接物）</figcaption></figure>
+</div>
+</div>
+<h3 class="eyebrow">把三合院蓋成立體的</h3>
+<div class="prose"><p>和光接物是建築師黃介二、鍾心怡夫妻在中西區開山路巷子裡的事務所，住家也在同一條巷子。兩人花了約兩年半研究、設計與施工，把隔壁近百歲、原是工廠的老建築修復成藝文共享空間「小轉角」，2022 年開放。</p><p>100室內設計上的臺南鄭宅是一家四口的自地自建：屋主為了讓孩子參加共學團，從市區搬到郊區、先租三合院住，後來在附近買地自己蓋。因為孩子學校的家長課程認識鍾心怡建築師，就把家交給和光接物。房子 74 坪、<strong>三層半錯層</strong>：一樓是庭院、車庫和多功能間，二樓是全家相聚的客餐廚，三樓是小孩房和主臥，再上去是露臺。周圍有不少三合院，建築師把傳統ㄇ字型三合院立體化，結合紅磚和木頭，每一道牆都做雙層隔熱，屋主說炎夏不開空調也很涼；中間種樹的廣場朝南，就像三合院的稻埕。</p></div>
+<h3 class="eyebrow">屋主分享・和光接物自建心得</h3>
+<blockquote class="pull"><p>我們可以放一百個心，黃建築師的作品結合了他自己的想法又滿足了我們的需求，我覺得這才是建築師的最高境界！</p><cite>— 屋主分享・100室內設計〈我們把三合院立體化了！開箱一家四口的自地自建夢想宅〉　<a href="https://www.100.com.tw/article/5867" target="_blank" rel="noopener">看體驗全文</a></cite></blockquote>
+<blockquote class="pull" style="margin-top:26px"><p>自地自建真的不是一條好走的路，從開始接觸建築師到房子完全完工，這三年半裡遇到疫情、百年大旱、暴雨等等，可以說是一波三折。</p><cite>— 屋主分享・同一篇開箱的自地自建過來人心得　<a href="https://www.100.com.tw/article/5867" target="_blank" rel="noopener">看體驗全文</a></cite></blockquote>
+</div>
+<aside class="studio-info"><div class="info-card"><h3 class="info-title">事務所資訊</h3><div class="ix-rate"><b>3.5 年</b><span>屋主開箱：從接觸建築師到完工</span></div><dl class="info-list"><div class="row"><dt>地址</dt><dd>台南市中西區開山路 235 巷 19 號</dd></div><div class="row"><dt>電話</dt><dd><a href="tel:062131337">06-213-1337</a></dd></div><div class="row"><dt>建築師</dt><dd>黃介二、鍾心怡</dd></div><div class="row"><dt>看作品</dt><dd><a href="https://www.100.com.tw/works/16956" target="_blank" rel="noopener">臺南鄭宅完工照</a></dd></div></dl><p class="info-fit"><span>適合誰</span>想把三合院、老家的生活感帶進新房子，願意慢慢討論的屋主</p></div></aside>
+</div>
+</section>
+
+<section class="studio" id="s02">
+<div class="studio-head"><span class="numeral">02</span><div><h2 class="studio-name">凸透空間設計</h2><p class="studio-line">台南東區　·　建築外觀、結構到室內一次規劃</p></div></div>
+<div class="studio-body">
+<div class="studio-main">
+<div class="studio-gallery">
+<figure class="fig fig--lead"><img src="https://attach.mobile01.com/attach/202512/mobile01-2c13ada82ee2847a97af91cbea61485c.jpg" alt="凸透設計台南自地自建，安平三角窗透天的白色外觀與圓弧陽台" loading="lazy"><figcaption>2025 年完工的安平透天，圓弧陽台配直紋外牆（圖：Mobile01 benz8904801）</figcaption></figure>
+<div class="fig-row">
+<figure class="fig"><img src="https://attach.mobile01.com/attach/202512/mobile01-d5b8d70ad553f581c552c648b5e6b23e.jpg" alt="凸透設計安平自地自建透天的開放式廚房與木作樓梯" loading="lazy"><figcaption>開放式廚房，上方是木作樓梯（圖：Mobile01 benz8904801）</figcaption></figure>
+<figure class="fig"><img src="https://attach.mobile01.com/attach/202512/mobile01-17e45be90aed0d401090547865158923.jpg" alt="凸透設計安平透天的碎石中庭與清水模牆" loading="lazy"><figcaption>清水模牆圍出的碎石中庭，碎石是營造廠幫忙鋪的（圖：Mobile01 benz8904801）</figcaption></figure>
+</div>
+</div>
+<h3 class="eyebrow">同一位屋主，回頭找了第二次</h3>
+<div class="prose"><p>凸透的事務所在東區東門路三段。官網的沿革寫到，2010 年開始營建第一棟從建築規劃做到室內的自宅，2013 年成立光庭建設，從找地開始做自地自建案。</p><p>在 Mobile01 寫自地自建開箱的屋主 benz8904801，完工的兩棟房子都交給凸透。2017 年的第一棟在安平，地坪 62 坪、建坪約 120 坪，規劃、營建到裝潢共花三年九個月；Mobile01 美屋特輯採訪時提到，<strong>建物本體和室內都由凸透的黃泓元設計師規劃</strong>，工程與材料由屋主自己發包，裝潢約 320 萬元（不含購地和營造）。中間的第二個案子在開挖地基時造成鄰房損失，最後喊卡。2025 年完工的這棟同樣在安平，是他創業後準備銷售的案子，位在合法民宿區的三角窗，地坪 41 坪、建坪約 95 坪，規劃到裝潢共四年五個月；內牆一樣加成大研發的樂土，多裝一部電梯，室內留清水模柱，營造再請第一棟的仕興營造。因為位在民宿區，格局規劃成自住或經營民宿都適用。</p></div>
+<h3 class="eyebrow">2 篇屋主自建實錄</h3>
+<table class="ix">
+<thead><tr><th>年份</th><th>基地與做法</th><th>實錄</th></tr></thead>
+<tbody>
+<tr><td class="c-name">2017・安平</td><td>地坪 62 坪、建坪約 120 坪，全棟內外粉牆加樂土；鐵件、造景、木地板、燈光等由屋主自行發包</td><td><a href="https://www.mobile01.com/topicdetail.php?f=815&amp;t=5343812" target="_blank" rel="noopener">Mobile01 開箱</a></td></tr>
+<tr><td class="c-name">2025・安平</td><td>地坪 41 坪、建坪約 95 坪，加電梯、清水模柱；同一家設計公司規劃建築外觀、結構與室內，營造同樣找仕興營造</td><td><a href="https://www.mobile01.com/topicdetail.php?f=360&amp;t=7205695" target="_blank" rel="noopener">Mobile01 開箱</a></td></tr>
+</tbody>
+</table>
+<h3 class="eyebrow">屋主分享・凸透自建心得</h3>
+<blockquote class="pull"><p>再次說明！小弟我是請與第一個案子的相同設計公司設計建築外觀，結構，還有連同室內設計一起規劃的。</p><cite>— 屋主分享・Mobile01 benz8904801〈正式開箱！2025！新台幣1000元的自地自建Part2.〉　<a href="https://www.mobile01.com/topicdetail.php?f=360&amp;t=7205695" target="_blank" rel="noopener">看體驗全文</a></cite></blockquote>
+<blockquote class="pull" style="margin-top:26px"><p>這一篇文章就是要來報答情義相挺的設計公司與營造廠的。</p><cite>— 屋主分享・同一篇 Mobile01 開箱文　<a href="https://www.mobile01.com/topicdetail.php?f=360&amp;t=7205695" target="_blank" rel="noopener">看體驗全文</a></cite></blockquote>
+</div>
+<aside class="studio-info"><div class="info-card"><h3 class="info-title">事務所資訊</h3><div class="ix-rate"><b>2</b><span>棟同一屋主委託的自地自建</span></div><dl class="info-list"><div class="row"><dt>地址</dt><dd>台南市東區東門路三段 11 巷 15 號</dd></div><div class="row"><dt>電話</dt><dd><a href="tel:062900299">06-290-0299</a></dd></div><div class="row"><dt>設計師</dt><dd>黃泓元</dd></div><div class="row"><dt>官網</dt><dd><a href="http://totalk.com.tw/" target="_blank" rel="noopener">凸透空間設計</a></dd></div></dl><p class="info-fit"><span>適合誰</span>想讓建築外觀、結構和室內由同一組人想清楚，自己也願意分項發包的屋主</p></div></aside>
+</div>
+</section>
+
+<section class="studio" id="s03">
+<div class="studio-head"><span class="numeral">03</span><div><h2 class="studio-name">丁尺建築師事務所</h2><p class="studio-line">台南中西區　·　窄巷小基地、三代同堂透天</p></div></div>
+<div class="studio-body">
+<div class="studio-main">
+<div class="studio-gallery">
+<figure class="fig fig--lead"><img src="https://cp4.100.com.tw/images/articles/202010/27/admin_42_1603761032_faRdfspGGC.jpg!t1000.jpg" alt="丁尺建築師事務所台南自地自建，木木之家白色外觀與錯落的窗" loading="lazy"><figcaption>外觀以白色塗料取代石板磚板，大小窗戶高低錯落（圖：100室內設計／丁尺建築師事務所提供）</figcaption></figure>
+<div class="fig-row">
+<figure class="fig"><img src="https://cp4.100.com.tw/images/articles/202010/27/admin_42_1603761304_VKGy1cBzKW.jpg!t1000.jpg" alt="丁尺建築師事務所木木之家樓梯旁的挑空天井" loading="lazy"><figcaption>樓梯旁移除樓板，做出貫穿二、三樓的天井（圖：100室內設計／丁尺建築師事務所提供）</figcaption></figure>
+<figure class="fig"><img src="https://cp4.100.com.tw/images/articles/202010/27/admin_42_1603761957_uSYmkvgQyz.jpg!t1000.jpg" alt="丁尺建築師事務所台南巷弄裡的三代同堂透天" loading="lazy"><figcaption>木木之家位在窄巷裡，左右緊鄰老房子（圖：100室內設計／丁尺建築師事務所提供）</figcaption></figure>
+</div>
+</div>
+<h3 class="eyebrow">23 坪的基地，塞進三代七口</h3>
+<div class="prose"><p>丁尺由黃卓仁建築師在 2015 年於台南成立，他是高雄大學都市發展與建築研究所碩士，成立事務所前在台南石昭永建築師事務所待了 7 年，2020 年拿下 ADA 新銳建築獎。業務涵蓋開發評估、結構安全、住宅新建、老屋翻修到室內與景觀。</p><p>100室內設計採訪的「木木之家」，是台南巷弄裡祖孫三代、一家七口的自地自建透天：單層面積約 23 坪，三層樓加頂樓夾層。基地在很窄的巷子裡、和鄰房緊緊相連，前面的空地又是道路預定地，大型工程車進不來，是第一道難題。黃卓仁在方正的基地裡<strong>把住宅平面扭轉一個角度</strong>，退讓出看得見天空的採光天井和植樹露臺；樓梯旁再移除樓板，做出貫穿二、三樓、嵌入攀岩石的天井；一樓牆面斜切一角，讓車子能迴轉停進車庫；樓梯和浴室放在西曬最強的一側，家人活動的空間留在東側。屋主夫妻當初是在住家附近看到丁尺的作品「昔屋」，才一路問到這間事務所。</p></div>
+<h3 class="eyebrow">媒體專文・丁尺自建案例</h3>
+<blockquote class="pull"><p>看似並不方正的建築結構，在黃建築師的規劃下，自有井然有序的居住肌理。</p><cite>— 100室內設計・Jeana〈找地蓋屋│巷裡的迷你透天厝，實現三代同堂的願望！〉　<a href="https://www.100.com.tw/article/2201" target="_blank" rel="noopener">看採訪全文</a></cite></blockquote>
+</div>
+<aside class="studio-info"><div class="info-card"><h3 class="info-title">事務所資訊</h3><div class="ix-rate"><b>2020</b><span>ADA 新銳建築獎</span></div><dl class="info-list"><div class="row"><dt>地址</dt><dd>台南市中西區正興街 61 巷 18 號（100室內設計頁）</dd></div><div class="row"><dt>電話</dt><dd><a href="tel:062236880">06-223-6880</a>（官網）</dd></div><div class="row"><dt>設計費</dt><dd>每坪 8,000 元起（100室內設計頁）</dd></div><div class="row"><dt>官網</dt><dd><a href="http://jr-architects.com/" target="_blank" rel="noopener">丁尺建築師事務所</a></dd></div></dl><p class="info-fit"><span>適合誰</span>基地小、巷子窄，又要住進三代人的屋主</p></div></aside>
+</div>
+</section>
+
+<section class="studio" id="s04">
+<div class="studio-head"><span class="numeral">04</span><div><h2 class="studio-name">知冉設計 KNRN</h2><p class="studio-line">台南安平　·　農舍結合住宅，建築階段就進場</p></div></div>
+<div class="studio-body">
+<div class="studio-main">
+<div class="studio-gallery">
+<figure class="fig fig--lead"><img src="https://cp4.100.com.tw/images/articles/202212/30/admin_64_1672372348_wu49ITSSDy.jpg!t1000.webp" alt="知冉設計台南自地自建，農舍結合住宅的白色兩層樓外觀" loading="lazy"><figcaption>農舍管理室結合住宅的兩層樓外觀（圖：100室內設計／知冉設計）</figcaption></figure>
+<div class="fig-row">
+<figure class="fig"><img src="https://cp4.100.com.tw/images/articles/202212/19/admin_51_1671440794_h5BWrp6D7f.jpg!t1000.webp" alt="知冉設計自地自建住宅的石材電視牆與樓梯" loading="lazy"><figcaption>玄關的石材一路延伸到客廳電視牆（圖：100室內設計／知冉設計）</figcaption></figure>
+<figure class="fig"><img src="https://cp4.100.com.tw/images/articles/202212/19/admin_51_1671440898_1YWY3NE8Ra.jpg!t1000.webp" alt="知冉設計自地自建住宅的開放式廚房與中島" loading="lazy"><figcaption>開放式餐廚，中島旁就是餐桌（圖：100室內設計／知冉設計）</figcaption></figure>
+</div>
+</div>
+<h3 class="eyebrow">從第一天就和建築師一起談</h3>
+<div class="prose"><p>知冉在安平育平九街，<a href="https://journeylift.com.tw/articles/tainan-old-house#s06">台南老屋翻新那篇</a>也有介紹。這裡看的是一棟新建案：屋主邱先生、邱太太三十出頭，經營養殖事業，想把自家農舍的管理室和住家結合，又要跳脫一般人對農舍的既定印象，所以<strong>從決定自地自建一開始，就經朋友介紹找上知冉</strong>，再搭配建築師評估可行性和法規。邱家沒有找營造廠統包，而是照長輩自地自建的經驗，先請建築師規劃農地可利用坪數、送審法規，再自己發包營建工程、另請室內設計。房子是 60 坪的兩層獨棟，3 房 2 廳 2 衛：一樓放工作區、娛樂與招待親友的空間，養殖場的智能控制箱用深灰色塗料和鐵件開放櫃收成辦公區的背景，邱先生不用出門就能顧到養殖場；二樓是私領域，主臥分成睡眠區、更衣間和衛浴。</p><p>Mobile01 的採訪把預算講得很白：剛好碰上缺工缺料和原物料上漲，蓋到泥作粗胚原本抓 500、600 萬元，實際花了 700 萬元；室內設計約 300–400 萬元（2021 年），前後至少一年半。邱先生天天到工地監工，粗胚時就發現板模的位置尺寸出了紕漏，格局、建材和窗框都得重新確認。夫妻倆給後來者的提醒也很具體：水電預埋包管、熱水管改用不鏽鋼、插座寧多勿少、插座高度要算進地板材料的厚度、智慧開關提早預埋。</p></div>
+<h3 class="eyebrow">屋主分享・知冉自建心得</h3>
+<blockquote class="pull"><p>自地自建的第一步從和建築師、設計師做密切溝通，再藉由相關建築計算及討論，過程不斷做修正，讓我們都算是有所學習。</p><cite>— 屋主分享・100室內設計 邱太太口述的農舍自建開箱　<a href="https://www.100.com.tw/article/5294" target="_blank" rel="noopener">看體驗全文</a></cite></blockquote>
+<blockquote class="pull" style="margin-top:26px"><p>「一定要做足功課！」夫妻倆認為，房子是自己要住的，所以建材用料絕對要慎重以待，費用也是千萬省不得。</p><cite>— Mobile01〈【自地自建】南境日光，自在生活！開箱台南 60 坪自然極簡獨棟建築〉　<a href="https://www.mobile01.com/topicdetail.php?f=815&amp;t=6722507" target="_blank" rel="noopener">看採訪全文</a></cite></blockquote>
+</div>
+<aside class="studio-info"><div class="info-card"><h3 class="info-title">事務所資訊</h3><div class="ix-rate"><b>700 萬</b><span>泥作粗胚實際花費（原估 500–600 萬）</span></div><dl class="info-list"><div class="row"><dt>地址</dt><dd>台南市安平區育平九街 126 號 2 樓</dd></div><div class="row"><dt>電話</dt><dd><a href="tel:062992728">06-299-2728</a></dd></div><div class="row"><dt>室內</dt><dd>約 300–400 萬元（2021，60 坪）</dd></div><div class="row"><dt>官網</dt><dd><a href="https://knrndesign.co/" target="_blank" rel="noopener">知冉設計 KNRN</a></dd></div></dl><p class="info-fit"><span>適合誰</span>農地蓋農舍，或想在建築設計階段就把室內一起排好的屋主</p></div></aside>
+</div>
+</section>
+
+<section class="studio" id="s05">
+<div class="studio-head"><span class="numeral">05</span><div><h2 class="studio-name">喬治黑羊設計</h2><p class="studio-line">台南北區　·　五層透天、三代同堂日式住宅</p></div></div>
+<div class="studio-body">
+<div class="studio-main">
+<div class="studio-gallery">
+<figure class="fig fig--lead"><img src="https://cp4.100.com.tw/images/articles/202609/23/admin_64_1790153100_8xhuP8sMbX.png!t1000.png" alt="喬治黑羊設計台南自地自建五層透天的二樓客廳與展示書櫃" loading="lazy"><figcaption>二樓客廳，沙發後的書櫃預留給孩子的畫作和手作（圖：100室內設計／喬治黑羊設計）</figcaption></figure>
+<div class="fig-row">
+<figure class="fig"><img src="https://cp4.100.com.tw/images/articles/202609/23/admin_64_1790153085_CZUzq2hnip.png!t1000.png" alt="喬治黑羊設計五層透天一樓的會客室與書櫃" loading="lazy"><figcaption>一樓會客室，把工作往來的訪客留在樓下（圖：100室內設計／喬治黑羊設計）</figcaption></figure>
+<figure class="fig"><img src="https://cp4.100.com.tw/images/articles/202609/23/admin_64_1790153129_6kqamzB7qP.png!t1000.png" alt="喬治黑羊設計五層透天的深色餐廚與吧台" loading="lazy"><figcaption>深色廚具配木質，吧台在建築階段就定位（圖：100室內設計／喬治黑羊設計）</figcaption></figure>
+</div>
+</div>
+<h3 class="eyebrow">樣品屋，最後變成自己的家</h3>
+<div class="prose"><p>喬治黑羊在北區西門路三段，近年做商空、醫療診所與住宅。100室內設計的這個案例是台南一棟五層透天，90 坪、5 房 2 廳 5 衛，裝修費用 301–400 萬元。屋主從事小型建設，原本用自地自建的方式開發、規劃成樣品屋，因為看過喬治黑羊以白色透天為題的作品而找上門；設計過程中投入越深，最後決定離開市區大樓，帶孩子搬進來，也把公婆未來同住考慮進去。</p><p>格局按樓層分公私：<strong>一樓是車庫、玄關和會客室兼多功能室</strong>，客戶和工作夥伴來訪留在樓下；二樓是客廳和餐廚，全家相聚；再往上是各自的房間。風格以日式極簡為底，用深色木質、格柵和石紋，材質種類刻意收斂；吧台和爐台在建築階段就大致成形，室內著重材質銜接和家具。屋主信仰虔誠，神明廳用訂製檜木櫃收神衣、祭祀用品和照明，室內加抽風扇、室外再加抽風機，讓煙不會悶在屋裡；外牆用多道塗料做出接近清水模的質地。</p></div>
+<h3 class="eyebrow">媒體專文・喬治黑羊透天案例</h3>
+<blockquote class="pull"><p>此案不著重於堆疊昂貴材質，而是以有限的材質創造層次，把機能安靜地納入空間。</p><cite>— 100室內設計・GL〈深色木質交織格柵、清水模，打造沉穩靜謐的三代同堂日式透天宅〉　<a href="https://www.100.com.tw/article/14640" target="_blank" rel="noopener">看案例全文</a></cite></blockquote>
+</div>
+<aside class="studio-info"><div class="info-card"><h3 class="info-title">事務所資訊</h3><div class="ix-rate"><b>90 坪</b><span>五層透天（5 房 2 廳 5 衛）</span></div><dl class="info-list"><div class="row"><dt>地址</dt><dd>台南市北區西門路三段 59 號 3 樓</dd></div><div class="row"><dt>電話</dt><dd><a href="tel:062215177">06-221-5177</a></dd></div><div class="row"><dt>手機</dt><dd><a href="tel:0978708983">0978-708-983</a></dd></div><div class="row"><dt>官網</dt><dd><a href="https://blacksheep-int.com/" target="_blank" rel="noopener">喬治黑羊設計</a></dd></div></dl><p class="info-fit"><span>適合誰</span>建築外殼已定、要把多代同堂的透天室內一次做到位的屋主</p></div></aside>
+</div>
+</section>
+
+<section class="studio" id="s06">
+<div class="studio-head"><span class="numeral">06</span><div><h2 class="studio-name">禎咖都棲設計</h2><p class="studio-line">台南新化　·　建築師主持，自地自建親子宅</p></div></div>
+<div class="studio-body">
+<div class="studio-main">
+<div class="studio-gallery">
+<figure class="fig fig--lead"><img src="https://cp4.100.com.tw/images/articles/202609/10/admin_64_1789024301_yQop8VkiPe.png!t1000.png" alt="禎咖都棲設計台南自地自建親子宅的客廳與餐廳" loading="lazy"><figcaption>客廳、餐廳和廚房打通，朋友帶小孩來也坐得下（圖：100室內設計／禎咖都棲設計）</figcaption></figure>
+<div class="fig-row">
+<figure class="fig"><img src="https://cp4.100.com.tw/images/articles/202609/10/admin_64_1789024415_jWTduqegmP.png!t1000.png" alt="禎咖都棲設計親子宅的廚房與吧檯工作區" loading="lazy"><figcaption>吧檯兼工作區，一邊工作一邊看得到孩子（圖：100室內設計／禎咖都棲設計）</figcaption></figure>
+<figure class="fig"><img src="https://cp4.100.com.tw/images/articles/202609/10/admin_64_1789024355_3wznudsqMd.png!t1000.png" alt="禎咖都棲設計親子宅的電視牆與整面收納櫃" loading="lazy"><figcaption>電視牆旁做整面收納櫃（圖：100室內設計／禎咖都棲設計）</figcaption></figure>
+</div>
+</div>
+<h3 class="eyebrow">建築師做的室內，先想動線</h3>
+<div class="prose"><p>「禎咖」是台語的鄉下，「都棲」是台語的都市。主持建築師袁禎佑民國 108 年通過國家考試成為建築師，之前待過營造廠和工程顧問公司；事務所在新化竹子腳，來訪要先預約。100室內設計上有 4 則評價、平均 4.7 分。</p><p>陳先生、陳太太看了一兩年房子，始終找不到心動的，乾脆自己蓋。這個案子<strong>建築外觀由建商負責，室內交給禎咖都棲</strong>：46 坪、3 房 3 廳 3 衛，費用 201–300 萬元。一樓把客廳、餐廳、廚房和遊戲室整合在一起，朋友帶小孩來，大人在客廳放鬆，孩子在旁邊玩；夫妻常在家工作，吧檯和工作區合併，隨時看得到孩子。檯面高度照兩人身高排：洗水槽 90 公分、爐具 85 公分、吧檯 105 公分、吧台桌 80 公分。家裡很多地方導圓角、做無把手設計，避免小朋友撞傷；樓梯間加一道滑門，公私領域分得清楚。</p></div>
+<h3 class="eyebrow">屋主分享・禎咖都棲自建心得</h3>
+<blockquote class="pull"><p>把生活方式和動線想清楚，才是裝潢的核心！</p><cite>— 屋主分享・100室內設計 陳先生陳太太〈開箱自地自建親子宅！〉　<a href="https://www.100.com.tw/article/14544" target="_blank" rel="noopener">看體驗全文</a></cite></blockquote>
+<blockquote class="pull" style="margin-top:26px"><p>遇到這麼懂生活、又願意一起把家做到最好的設計師，真的覺得超值得！</p><cite>— 屋主分享・同一篇自地自建親子宅開箱　<a href="https://www.100.com.tw/article/14544" target="_blank" rel="noopener">看體驗全文</a></cite></blockquote>
+</div>
+<aside class="studio-info"><div class="info-card"><h3 class="info-title">事務所資訊</h3><div class="ix-rate"><b>4.7</b><span>100室內設計評分（4 則）</span></div><dl class="info-list"><div class="row"><dt>地址</dt><dd>台南市新化區竹子腳 247-318 號（需預約）</dd></div><div class="row"><dt>電話</dt><dd><a href="tel:0953859093">0953-859-093</a></dd></div><div class="row"><dt>LINE</dt><dd>@chencado7</dd></div><div class="row"><dt>設計費</dt><dd>每坪 4,500 元起（100室內設計頁）</dd></div><div class="row"><dt>官網</dt><dd><a href="https://chencado.com/" target="_blank" rel="noopener">禎咖都棲設計</a></dd></div></dl><p class="info-fit"><span>適合誰</span>有小孩、想把客餐廚和遊戲空間串在一起的家庭</p></div></aside>
+</div>
+</section>
+
+<section class="studio studio--brief" id="s07">
+<div class="studio-head"><span class="numeral">07</span><div><h2 class="studio-name">東秝營造</h2><p class="studio-line">台南仁德　·　專做民宅的自地自建營造</p></div></div>
+<div class="studio-body">
+<div class="studio-main"><h3 class="eyebrow">強項與服務</h3><div class="prose"><p>已經找好建築師、接下來要找營造廠的屋主，可以把東秝列進比價名單。東秝的官網把自己定位在台南「民宅」自地自建，也就是一棟一棟照業主需求蓋的房子，和量產型的販厝分開；「秝」讀ㄌㄧˋ，取稻米在田裡井然有序的意思。公司登記在仁德區，2015 年設立、資本額 1,200 萬元；官網也列出由東秝團隊原班人馬操刀的關係企業建案：和雅建設「Volume One 嶺秀」。目前沒有找到屋主開箱文，建議請對方帶你看施工中和完工的案場。</p></div>
+<h3 class="eyebrow">官網說法・東秝營造</h3>
+<blockquote class="pull"><p>深耕台南地區「民宅」（相對於量產型的「販厝」）自地自建，已邁入第20年。</p><cite>— 東秝營造官網・關於我們　<a href="https://ecoarch.com.tw/" target="_blank" rel="noopener">看官網</a></cite></blockquote>
+</div>
+<aside class="studio-info"><div class="info-card"><h3 class="info-title">廠商資訊</h3><div class="ix-rate"><span>官網：台南民宅自地自建第 20 年</span></div><dl class="info-list"><div class="row"><dt>地址</dt><dd>台南市仁德區仁中七街 11 號 2 樓（公司登記）</dd></div><div class="row"><dt>電話</dt><dd><a href="tel:062146013">06-214-6013</a></dd></div><div class="row"><dt>官網</dt><dd><a href="https://ecoarch.com.tw/" target="_blank" rel="noopener">東秝營造</a></dd></div></dl><p class="info-fit"><span>適合誰</span>已有建築師圖面，要找專做民宅營造廠的屋主</p></div></aside>
+</div>
+</section>
+
+<section class="studio studio--brief" id="s08">
+<div class="studio-head"><span class="numeral">08</span><div><h2 class="studio-name">SOULFREE 杉研建設</h2><p class="studio-line">台南　·　自地自建一站式服務</p></div></div>
+<div class="studio-body">
+<div class="studio-main"><h3 class="eyebrow">強項與服務</h3><div class="prose"><p>杉研建設主打自地自建一站式服務，從土地、設計到營造由同一個窗口處理。第一次自地自建、還不知道從哪裡開始的人，可以先用它官網的<strong>自地自建費用計算機和貸款計算機</strong>抓個大概，或下載它整理的自地自建懶人包；它還做了一檔 Podcast「自地自建，蓋出夢想家」，請建築師談建築師在自地自建裡的角色、營造職人談 RC／SC／SRC 工法怎麼選、銀行貸款經理談自地自建怎麼貸款。另有「精實互動設計」服務，官網說是看到很多業主查了大量資料、問過認識的建築師，還是沒有客觀的比較標準，所以從土地可行性評估這些前期調研開始陪業主做設計。官網沒有公開地址，要先用電話或 LINE 預約。</p></div>
+<h3 class="eyebrow">官網說法・杉研建設</h3>
+<blockquote class="pull"><p>簡單一句話：SOULFREE 要讓你「住得起」、「住得好」、「住得爽」。</p><cite>— 杉研建設官網・Podcast EP01〈自地自建該怎麼開始？流程和常見問題〉　<a href="https://soulfree.life/podcast/s01-ep01-process" target="_blank" rel="noopener">看官網</a></cite></blockquote>
+</div>
+<aside class="studio-info"><div class="info-card"><h3 class="info-title">廠商資訊</h3><div class="ix-rate"><span>官網有費用與貸款計算機</span></div><dl class="info-list"><div class="row"><dt>電話</dt><dd><a href="tel:066221234">06-622-1234</a></dd></div><div class="row"><dt>LINE</dt><dd><a href="https://lin.ee/iUcGj0R" target="_blank" rel="noopener">官方 LINE</a></dd></div><div class="row"><dt>官網</dt><dd><a href="https://soulfree.life/" target="_blank" rel="noopener">SOULFREE 杉研建設</a></dd></div></dl><p class="info-fit"><span>適合誰</span>第一次自地自建，想先把預算和貸款算清楚再找建築師的人</p></div></aside>
+</div>
+</section>
+
+<section class="col">
+<h2 id="know">台南自地自建必懂：時程、每坪營造費與貸款</h2>
+<p>把上面 8 家的案例放在一起看，台南自地自建的時間花在哪、錢花在哪，其實很有規律。</p>
+<h3>建築師、營造廠、室內設計怎麼分工</h3>
+<p>建築師負責設計、申請建照、施工期間監造，完工後申請使用執照，新建房屋一定要有；營造廠依圖施工，簽營造契約、進料、安排各工種；室內設計負責收納、動線、燈光和材質。本篇的組合各不相同：和光接物和丁尺是建築師事務所，從建築設計一路想到室內格局；凸透一個團隊包辦建築外觀、結構和室內，屋主再自己分項發包；知冉和建築師搭配；喬治黑羊和禎咖都棲則是在建築外殼定了之後接手室內。先想清楚你要哪一種，才不會問錯人、比錯價。</p>
+<h3>一位屋主的真實時程：從買地到入住 3 年</h3>
+<p>Mobile01 一位在台南蓋清水模宅的屋主，把每個節點的日期都記了下來，可以當成排時程的參考：</p>
+<table class="ix">
+<thead><tr><th>時間</th><th>進度</th></tr></thead>
+<tbody>
+<tr><td class="c-name">108 年 6 月</td><td>土地鑑界、買地</td></tr>
+<tr><td class="c-name">108 年 8 月</td><td>向銀行申請土建融；和建築師事務所簽約</td></tr>
+<tr><td class="c-name">109 年 3 月</td><td>送件申請建造執照</td></tr>
+<tr><td class="c-name">109 年 7 月</td><td>動土拜拜</td></tr>
+<tr><td class="c-name">109 年 12 月</td><td>建造執照核發（送件後約 9 個月）</td></tr>
+<tr><td class="c-name">111 年 1–2 月</td><td>申請並取得使用執照</td></tr>
+<tr><td class="c-name">111 年 3–4 月</td><td>建物權狀核發、房屋貸款撥下</td></tr>
+<tr><td class="c-name">111 年 6 月</td><td>正式入住</td></tr>
+</tbody>
+</table>
+<p class="ix-note">出處：Mobile01〈【自地自建】簡單純粹，細膩生活。台南清水模宅-房貸經驗分享〉 <a href="https://www.mobile01.com/topicdetail.php?f=815&amp;t=6782034" target="_blank" rel="noopener">看原文</a>。各縣市政府審查的速度不同，建照時間僅供參考。</p>
+<h3>每坪營造費：公報和 2026 年參考價</h3>
+<p>內政部備查、2024 年 12 月發布的<strong>估價技術公報第四號</strong>，台南市 RC 透天（1 至 3 樓、無電梯）的每坪營造費，從房價最低級距的 70,200～86,500 元，到最高級距的 113,000～152,000 元；鋼骨造每坪再加 25,000～55,000 元。沃宇建築整理的 2026 年參考範圍，台南 RC 透天中等用料每坪約 12～17 萬元；照這個單價試算，二層樓 40 坪合計約 560～834 萬元、三樓半 70 坪約 972～1,441 萬元，已含建築師設計監造（約營造費的 4.5%～9%）、規費與一成預備金，不含土地、電梯和室內裝修。主計總處的營造工程物價指數，2026 年 10 月比前一年漲約 7.2%，報價有效期限記得問清楚。</p>
+<p>屋主的實際數字也可以對照：知冉案例 60 坪蓋到泥作粗胚花了 700 萬元、室內約 300–400 萬元；凸透第一棟 120 坪的裝潢約 320 萬元（不含購地和營造）。</p>
+<h3>土建融與房貸：拿到使照才能貸</h3>
+<p>自地自建的貸款和買成屋不一樣。常見做法是先用土地貸一筆，再依工程進度分段撥建築融資；蓋主體時大部分資金已經花掉，要等拿到使用執照、到地政事務所辦完建物所有權第一次登記，才能申請房貸，拿來做室內裝修。上面那位清水模宅屋主問了好幾家銀行，發現每家評估方式都不同：有的委外給不動產估價公司，有的要先提供土地建物謄本、營造和室內工程合約，有的要等廚具衛浴裝好才估。光他一棟房子，各家初估可貸金額就從 900 多萬到 2,200 多萬元都有。他的建議是時間允許就每家都問，把年限、利率和成數列成一張表比較，挑出 3 家再正式送件。</p>
+<h3>台南在地 3 件事：地質、鄰房、西曬</h3>
+<p><strong>地質</strong>：台南部分地區靠海或在舊河道上，土壤條件差很多，正式設計前先做地質調查，作為結構設計的依據。<strong>鄰房</strong>：凸透那位屋主的第二個案子，在開挖地基時造成鄰房損失，臨時喊卡、最後還要賠償，所以第三個案子特地買了旁邊沒有房子的三角窗；市區巷弄的基地，開挖前先做鄰房現況鑑定，保障雙方。<strong>西曬與悶熱</strong>：丁尺把樓梯和浴室放在西曬面，和光接物每道牆都做雙層隔熱，屋頂隔熱和防水也要在設計階段一起想。</p>
+</section>
+
+<section class="col">
+<h2 id="faq">台南自地自建常見問題</h2>
+<h3>Q1：台南自地自建要多久？</h3>
+<p>本篇的案例都在一年半以上：知冉的農舍住宅前後至少一年半；清水模宅從買地到入住 3 年；和光接物的鄭宅從接觸建築師到完工三年半；凸透的兩棟分別花了三年九個月和四年五個月（含規劃到裝潢）。卡最久的通常是設計討論和建照審查，好的工班也常要排隊，規劃時留一些彈性比較實際。</p>
+<h3>Q2：台南自地自建費用大概多少？</h3>
+<p>照沃宇建築的 2026 年試算，台南二層樓 40 坪約 560～834 萬元、三樓半 70 坪約 972～1,441 萬元，含建築師費、規費與預備金，不含土地、電梯和室內裝修。室內另外抓，知冉案例 60 坪約 300–400 萬元、禎咖都棲的 46 坪親子宅 201–300 萬元、喬治黑羊的 90 坪五層透天 301–400 萬元。實際金額看坪數、結構和用料，以營造廠和設計師的報價單為準。</p>
+<h3>Q3：台南自地自建一定要找建築師嗎？</h3>
+<p>要。新建房屋申請建造執照和使用執照，都要由建築師設計、簽證與監造，這一關省不掉。差別只在你是找建築師設計、再另外發包營造，還是找一條龍或一站式的團隊（裡面同樣有建築師）。想掌控細節和預算就分開找；想省心，就把每一階段含哪些項目寫進合約。</p>
+<h3>Q4：建築師和室內設計要找同一家嗎？</h3>
+<p>都可以，重點是室內設計要在建築階段就加入。本篇有同一團隊做到底的（凸透、和光接物、丁尺），也有建築和室內分開、但一開始就一起討論的（知冉）。如果房子已經蓋好才找室內設計師，窗戶、樓梯和柱子都定了，室內只能配合，像喬治黑羊和禎咖都棲接手的案子，就要把現況和預算先講清楚。</p>
+<h3>Q5：自地自建怎麼貸款？</h3>
+<p>常見是「土地融資＋建築融資」，先用土地貸一筆，再依工程進度分段撥款；房貸要等拿到使用執照、辦完建物第一次登記才能申請。買地前先問過銀行的估價方式與成數，也可以用杉研建設官網的貸款計算機先試算，別等設計都做完才發現資金卡在半路。</p>
+</section>
+
+<section class="col">
+<p><strong>延伸閱讀</strong>　<a href="https://journeylift.com.tw/articles/tainan-old-house">台南老屋翻新推薦</a>　·　<a href="https://journeylift.com.tw/articles/tainan-interior-design">台南室內設計推薦</a>　·　<a href="https://journeylift.com.tw/articles/tainan-contractor">台南統包推薦</a>　·　<a href="https://journeylift.com.tw/articles/tainan-kitchen">台南廚具推薦</a>　·　<a href="https://journeylift.com.tw/articles/tainan-system-cabinet">台南系統櫃推薦</a>　·　<a href="https://journeylift.com.tw/articles/tainan-roof-waterproofing">台南屋頂防水</a></p>
+<p><strong>其他縣市自地自建</strong>　<a href="https://journeylift.com.tw/articles/taipei-self-build">台北自地自建懶人包</a>　·　<a href="https://journeylift.com.tw/articles/taichung-self-build">台中自地自建懶人包</a>　·　<a href="https://journeylift.com.tw/articles/kaohsiung-self-build">高雄自地自建懶人包</a>　·　<a href="https://journeylift.com.tw/articles/taoyuan-self-build">桃園自地自建懶人包</a>　·　<a href="https://journeylift.com.tw/articles/hsinchu-self-build">新竹自地自建懶人包</a></p>
+<p class="ix-note">標籤：台南自地自建、台南自地自建建築師、台南建築師推薦、台南自建透天、台南自地自建費用、自地自建流程、台南農舍自建</p>
+</section>
+
+</article>
+</div>
+</div>
+</body></html>
